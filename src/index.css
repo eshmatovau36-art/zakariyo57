@@ -6,21 +6,31 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-main: #e2b714;
-  --color-bg: #323437;
-  --color-sub: #646669;
+  --color-bg: #121213;
+  --color-sub: #5c5e62;
   --color-text: #d1d0c5;
   --color-error: #ca4754;
-  --color-error-muted: #ca475480;
+  --color-error-muted: #ca475440;
+  --color-glass: rgba(255, 255, 255, 0.03);
+  --color-glass-border: rgba(255, 255, 255, 0.06);
 }
 
 @layer base {
   body {
-    @apply bg-bg text-text font-sans antialiased;
+    @apply bg-bg text-text font-sans antialiased overflow-x-hidden;
+    background-image: 
+      radial-gradient(circle at 50% -20%, #e2b71410 0%, transparent 50%),
+      radial-gradient(circle at 0% 100%, #e2b71405 0%, transparent 30%);
+    background-attachment: fixed;
   }
 }
 
+.glass {
+  @apply bg-glass backdrop-blur-md border border-glass-border;
+}
+
 .word-active {
-  @apply text-text;
+  @apply text-text scale-105 transition-transform duration-200;
 }
 
 .char-correct {
